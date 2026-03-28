@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BIG JOEL — trade & dev</title>
+  <!-- Google Fonts + simple reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0c;
+      color: #eef2ff;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* custom neon accents */
+    :root {
+      --neon: #0affb3;
+      --neon-glow: 0 0 5px #0affb3, 0 0 2px #0affb3;
+      --card-bg: #111115;
+      --border-dim: #22222a;
+      --text-dim: #9ca3af;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    /* typography */
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 10vw, 5.5rem);
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #ffffff 30%, #0affb3 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      border-left: 4px solid var(--neon);
+      padding-left: 1rem;
+      margin: 2rem 0 1.5rem 0;
+    }
+
+    .badge {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      background: #1a1a20;
+      padding: 0.2rem 0.7rem;
+      border-radius: 40px;
+      color: var(--neon);
+      border: 1px solid #2a2a35;
+    }
+
+    /* hero section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      padding: 1.5rem 0 2rem 0;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--text-dim);
+      max-width: 650px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin-top: 0.5rem;
+    }
+
+    .stat {
+      background: var(--card-bg);
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      border: 1px solid var(--border-dim);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .stat span {
+      color: var(--neon);
+      font-weight: 700;
+      margin-right: 0.3rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.2rem 0 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      border: 1px solid var(--neon);
+      padding: 0.7rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--neon);
+      text-decoration: none;
+      transition: 0.2s ease;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--neon);
+      color: #0a0a0c;
+      border: none;
+      box-shadow: 0 0 8px rgba(10, 255, 179, 0.4);
+    }
+
+    .btn-primary:hover {
+      background: #00e69c;
+      transform: scale(0.97);
+      box-shadow: 0 0 12px #0affb3;
+    }
+
+    .btn:hover {
+      background: rgba(10, 255, 179, 0.08);
+      border-color: #5effc7;
+    }
+
+    /* card styles */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-dim);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin-bottom: 1.8rem;
+      transition: all 0.2s;
+    }
+
+    .token-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .token-item {
+      background: #0e0e12;
+      border-radius: 20px;
+      padding: 1rem 1.2rem;
+      border-left: 3px solid var(--neon);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .token-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .token-addr {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      background: #00000030;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      word-break: break-all;
+      color: #b9c3d4;
+    }
+
+    .copy-btn {
+      background: #1f1f2a;
+      border: none;
+      color: var(--neon);
+      padding: 0.4rem 0.9rem;
+      border-radius: 30px;
+      font-family: monospace;
+      cursor: pointer;
+      transition: 0.1s;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .copy-btn:hover {
+      background: #2a2a38;
+    }
+
+    .disclaimer-note {
+      font-size: 0.7rem;
+      color: #6b7280;
+      margin-top: 0.8rem;
+      text-align: center;
+    }
+
+    .chaos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .chaos-card {
+      background: #0c0c10;
+      border-radius: 24px;
+      padding: 1rem;
+      border: 1px solid #222;
+      font-style: italic;
+      transition: all 0.2s;
+    }
+
+    .chaos-card p {
+      font-size: 0.85rem;
+      color: #cdd9f4;
+    }
+
+    .quote-icon {
+      font-size: 1.5rem;
+      color: var(--neon);
+      opacity: 0.5;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dim);
+      text-align: center;
+      font-size: 0.75rem;
+      color: #5a5e73;
+    }
+
+    .mono {
+      font-family: 'Space Mono', monospace;
+    }
+
+    a {
+      color: var(--neon);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1rem 1rem 2rem;
+      }
+      .token-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <h1>BIG JOEL</h1>
+    <div class="tagline mono">
+      “I trade & dev. I don’t bundle and nuke. I push narratives. <br>
+      Sometimes they send, sometimes they don’t. I don’t control the market.”
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span>2,347</span> followers</div>
+      <div class="stat"><span>9,460+</span> posts</div>
+      <div class="stat"><span>since</span> 2023</div>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://x.com/jozzzeey" target="_blank" class="btn btn-primary">🐦 Follow on X</a>
+      <a href="https://jupitert.me/shillleers" target="_blank" class="btn">⚡ Jupiter / shillleers</a>
+      <a href="#arc" class="btn">📖 The Arc ↓</a>
+    </div>
+  </div>
+
+  <!-- CURRENT PLAYS / ACTIVE NARRATIVES -->
+  <h2>⚡ CURRENT PLAYS</h2>
+  <div class="card">
+    <div class="token-grid">
+      <div class="token-item">
+        <div class="token-info">
+          <h3>🐍 LASER EYES PLAY</h3>
+          <div class="token-addr" id="addr1">GrNiCCC7b8aSuWJkg6N5kkxdi96TVhcqi4aZVbNNpump</div>
+          <div style="font-size:0.7rem; margin-top:6px;">"Them laser eyes" — BTC narrative tie-in</div>
+        </div>
+        <button class="copy-btn" data-addr="GrNiCCC7b8aSuWJkg6N5kkxdi96TVhcqi4aZVbNNpump">📋 Copy CA</button>
+      </div>
+      <div class="token-item">
+        <div class="token-info">
+          <h3>🌾 FARMINO / FARMS</h3>
+          <div class="token-addr" id="addr2">F5Msp32HQJKJzLJXZ1PBhKTBbrW7FsTASdkztzFgpump</div>
+          <div style="font-size:0.7rem;">calling out farm meta — i.e farmcoin</div>
+        </div>
+        <button class="copy-btn" data-addr="F5Msp32HQJKJzLJXZ1PBhKTBbrW7FsTASdkztzFgpump">📋 Copy CA</button>
+      </div>
+    </div>
+    <div class="disclaimer-note">
+      ⚠️ NOT FINANCIAL ADVICE. I'm in these plays. DYOR. markets are chaotic.
+    </div>
+  </div>
+
+  <!-- THE ARC (ABOUT) with honest voice -->
+  <h2 id="arc">🔄 THE ARC</h2>
+  <div class="card">
+    <div class="flex-between" style="margin-bottom:1rem;">
+      <span class="badge">leveling up // no bundles</span>
+      <span class="badge">#dev #trader</span>
+    </div>
+    <p style="margin-bottom: 1rem; font-size: 1rem;">
+      <strong>“I trade & dev – I’m not forcing you to buy anything I do or shill. 
+      I don’t bundle and nuke coins.”</strong>
+    </p>
+    <p style="margin-bottom: 1rem; color: #cbd5e6;">
+      I’ve sent many narratives to 500k+ in this dead market. Sometimes they don’t bond, 
+      sometimes they do and nuke, sometimes they send.. I don’t control the market.
+    </p>
+    <p style="margin-bottom: 0.8rem; color: #cbd5e6;">
+      I’ll always push the coins I’m in until it doesn’t make sense to & pay dex etc. 
+      Welcome to my arc. I’m leveling up.
+    </p>
+    <div style="background:#0a0a0e; border-radius: 20px; padding: 1rem; margin-top: 0.5rem; border: 1px dashed #2c2c38;">
+      <span class="mono" style="font-size:0.8rem; color:#0affb3;">⚡ transparency corner:</span>
+      <p style="font-size:0.85rem; margin-top: 8px;">
+        “Sometimes people bundle my stuff or make fake launches with my comms. 
+        I don’t control that — stay sharp.”
+      </p>
+    </div>
+  </div>
+
+  <!-- SHIT I DEAL WITH (WALL OF CHAOS) -->
+  <h2>💀 SHIT I DEAL WITH</h2>
+  <div class="chaos-grid">
+    <div class="chaos-card">
+      <div class="quote-icon">“</div>
+      <p><em>"Joel is this a rugg??"</em> — 5 seconds after I post a contract</p>
+      <div style="margin-top: 8px; font-size:0.7rem; color:#6c7a8e;">⏱️ daily occurrence</div>
+    </div>
+    <div class="chaos-card">
+      <div class="quote-icon">“</div>
+      <p><em>"bro bundled your launch"</em> — fake token using my comms every week</p>
+      <div style="margin-top: 8px; font-size:0.7rem; color:#6c7a8e;">😭 i can't</div>
+    </div>
+    <div class="chaos-card">
+      <div class="quote-icon">“</div>
+      <p><em>"why didn't it 100x in 10 mins??"</em> — sir I don’t control mkt</p>
+      <div style="margin-top: 8px; font-size:0.7rem; color:#6c7a8e;">🧠 critical thinking gap</div>
+    </div>
+    <div class="chaos-card">
+      <div class="quote-icon">“</div>
+      <p><em>"shilling farms, reported"</em> — meanwhile i literally called out farmcoin</p>
+      <div style="margin-top: 8px; font-size:0.7rem; color:#6c7a8e;">🤡 life of a dev</div>
+    </div>
+  </div>
+  <div style="margin-top: 0.5rem; font-size:0.75rem; text-align:right; opacity:0.7;">
+    — the kind of shiii I deal with everyday
+  </div>
+
+  <!-- NARRATIVES & MARKET TRACK RECORD -->
+  <h2>📈 NARRATIVES SENT</h2>
+  <div class="card">
+    <p style="margin-bottom: 0.8rem;">
+      <span class="mono" style="color:#0affb3;">“I’ve sent many narratives to 500k+ in this dead market.”</span>
+    </p>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; margin: 1rem 0 0.4rem;">
+      <span class="badge">AI memecoins</span>
+      <span class="badge">laser eyes meta</span>
+      <span class="badge">farm economy</span>
+      <span class="badge">Solana degen</span>
+      <span class="badge">pump.fun arc</span>
+    </div>
+    <div class="disclaimer-note" style="margin-top:1rem;">
+      🎯 not every narrative bonds, sometimes they nuke — but I keep building.
+    </div>
+  </div>
+
+  <!-- TOOLS / LINKS + DEX RESOURCES -->
+  <h2>🔗 LINKS & TOOLS</h2>
+  <div class="card">
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <div class="flex-between">
+        <span>🐦 X / Twitter</span>
+        <a href="https://x.com/jozzzeey" target="_blank" style="font-family: monospace;">@jozzzeey →</a>
+      </div>
+      <div class="flex-between">
+        <span>⚡ Jupiter Ecosystem</span>
+        <a href="https://jupitert.me/shillleers" target="_blank">Jupitert.me/shillleers →</a>
+      </div>
+      <div class="flex-between">
+        <span>🛠️ DEX screener / toolkit</span>
+        <span class="mono" style="color:#7e8aa2;">check pinned on X</span>
+      </div>
+    </div>
+    <div class="disclaimer-note" style="margin-top: 1.2rem;">
+      always dyor. i push until it doesn’t make sense, pay dex etc.
+    </div>
+  </div>
+
+  <!-- QUOTE / FINAL MANIFESTO -->
+  <div style="text-align: center; margin: 2rem 0 0.5rem; padding: 1rem; border: 1px solid #1e2a1f; border-radius: 48px; background: #0b100e;">
+    <p class="mono" style="color: #b3ffe0;">“welcome to my arc, i’m levelling up”</p>
+    <p style="font-size: 0.75rem; margin-top: 6px;">— BIG JOEL</p>
+  </div>
+
+  <footer>
+    <p>⚡ not forcing you to buy anything. this is my arc. DYOR. <br>
+    i don’t bundle and nuke. sometimes narratives send, sometimes they don’t.</p>
+    <p style="margin-top: 0.8rem;">© BIG JOEL — trade & dev · solana arc</p>
+  </footer>
+</div>
+
+<script>
+  // copy contract addresses to clipboard
+  const copyButtons = document.querySelectorAll('.copy-btn');
+  copyButtons.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      const addr = this.getAttribute('data-addr');
+      if (!addr) return;
+      navigator.clipboard.writeText(addr).then(() => {
+        const originalText = this.innerText;
+        this.innerText = '✓ Copied!';
+        setTimeout(() => {
+          this.innerText = originalText;
+        }, 1500);
+      }).catch(() => {
+        alert('manual copy: ' + addr);
+      });
+    });
+  });
+
+  // optional smooth scroll for arc link
+  document.querySelector('a[href="#arc"]')?.addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('arc')?.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
